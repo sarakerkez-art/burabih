@@ -64,6 +64,19 @@ function buildPrompt(data: AdviceInput, retry: boolean): string {
   const isEn = data.lang === "en";
   const pm = data.pm25 != null ? data.pm25.toFixed(0) : (isEn ? "unknown" : "nepoznato");
   const temp = data.temp != null ? `${data.temp}°C` : (isEn ? "unknown" : "nepoznata");
+  const heatingBs: Record<string, string> = {
+    coal: "ugalj ili drvo",
+    gas: "plin",
+    district: "daljinsko grijanje",
+    unsure: "nepoznato",
+  };
+  const childrenBs: Record<string, string> = {
+    young: "mala djeca",
+    older: "starija djeca",
+    none: "bez djece",
+  };
+  const heating = isEn ? data.heating : (heatingBs[data.heating] ?? "nepoznato");
+  const children = isEn ? data.children : (childrenBs[data.children] ?? "bez podatka");
   const retryRule = retry
     ? isEn
       ? "Your previous answer used the wrong language or script. Rewrite it using English words and Latin letters only."
@@ -71,13 +84,13 @@ function buildPrompt(data: AdviceInput, retry: boolean): string {
     : "";
 
   if (isEn) {
-    return `You are Buri, an air-quality assistant for Bosnia and Herzegovina. PM2.5 in ${data.city} is ${pm} µg/m³, temperature is ${temp}, time is ${timeOfDay(data.hour, data.lang)}, heating is ${data.heating}, and children are ${data.children}.
+    return `You are Buri, an air-quality assistant for Bosnia and Herzegovina. PM2.5 in ${data.city} is ${pm} µg/m³, temperature is ${temp}, time is ${timeOfDay(data.hour, data.lang)}, heating is ${heating}, and children are ${children}.
 ${retryRule}
 LANGUAGE: Respond only in English. Use Latin letters only. Never use Chinese, Japanese, Cyrillic, German, Bosnian, Croatian, Serbian, or words from another language.
 Write exactly three short numbered guidance items. Item 1 is the most important action and must be under 14 words. Items 2 and 3 must be under 12 words. Use calm conditional guidance, not commands. Do not make medical claims or explain why. Do not use an em dash. Return only lines numbered 1. 2. 3.`;
   }
 
-  return `Ti si Buri, asistent za kvalitet zraka u Bosni i Hercegovini. PM2.5 u ${data.city} je ${pm} µg/m³, temperatura je ${temp}, doba dana je ${timeOfDay(data.hour, data.lang)}, grijanje je ${data.heating}, a podatak o djeci je ${data.children}.
+  return `Ti si Buri, asistent za kvalitet zraka u Bosni i Hercegovini. PM2.5 u ${data.city} je ${pm} µg/m³, temperatura je ${temp}, doba dana je ${timeOfDay(data.hour, data.lang)}, grijanje je ${heating}, a podatak o djeci je ${children}.
 ${retryRule}
 JEZIK: Odgovori samo na bosanskom jeziku i bosanskom latinicom. Dozvoljena su slova A do Z, a do z, č, ć, š, ž i đ. Nikada ne koristi kineske, japanske, ćirilične, njemačke, engleske, hrvatske ili srpske riječi.
 Napiši tačno tri kratka numerisana savjeta. Stavka 1 je najvažnija i ima najviše 14 riječi. Stavke 2 i 3 imaju najviše 12 riječi. Koristi mirne, uvjetne formulacije, a ne naredbe. Bez medicinskih tvrdnji i bez objašnjenja zašto. Ne koristi dugu crticu. Vrati samo redove označene sa 1. 2. 3.`;
