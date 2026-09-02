@@ -36,7 +36,7 @@ export const joinWaitlist = createServerFn({ method: "POST" })
             "X-Connection-Api-Key": RESEND_API_KEY,
           },
           body: JSON.stringify({
-            from: "Bura <contact@burabih.org>",
+            from: "Bura <contactburabih@gmail.com>",
             to: [email],
             subject: "Hvala! Buri te čeka 🌬️",
             text: `Dragi/Draga,
@@ -50,14 +50,14 @@ Do tada, možeš pratiti naš napredak na burabih.org
 Hvala što vjeruješ u čišći zrak za BiH.
 
 Buri i tim Bura
-contact@burabih.org`,
+contactburabih@gmail.com`,
             html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#1a1a1a;max-width:560px;margin:0 auto;padding:24px">
               <p>Dragi/Draga,</p>
               <p>hvala što si se prijavio/la za <strong>Bura</strong> jutarnje obavijesti.</p>
               <p>Bura je trenutno u fazi razvoja. Bit ćeš među prvima koji dobiju Burijeve jutarnje poruke kada pokrenemo platformu.</p>
               <p>Do tada, možeš pratiti naš napredak na <a href="https://burabih.org" style="color:#1f6b4a">burabih.org</a>.</p>
               <p>Hvala što vjeruješ u čišći zrak za BiH.</p>
-              <p style="margin-top:24px">Buri i tim Bura<br/><a href="mailto:contact@burabih.org" style="color:#1f6b4a">contact@burabih.org</a></p>
+              <p style="margin-top:24px">Buri i tim Bura<br/><a href="mailto:contactburabih@gmail.com" style="color:#1f6b4a">contactburabih@gmail.com</a></p>
             </div>`,
           }),
         });
@@ -76,8 +76,8 @@ contact@burabih.org`,
               "X-Connection-Api-Key": RESEND_API_KEY,
             },
             body: JSON.stringify({
-              from: "Bura <contact@burabih.org>",
-              to: ["contact@burabih.org"],
+              from: "Bura <contactburabih@gmail.com>",
+              to: ["contactburabih@gmail.com"],
               reply_to: email,
               subject: "New Bura signup",
               text: `New Bura signup\n\nEmail: ${email}\nCity: ${city ?? "(not provided)"}\nTimestamp: ${new Date().toISOString()}`,

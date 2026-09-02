@@ -70,7 +70,7 @@ More context, data sources, and roadmap:
 ## 👤 Author
 
 Sara Kerkez  
-contact@burabih.org
+contactburabih@gmail.com
 
 ## 📄 License
 

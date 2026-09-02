@@ -408,8 +408,8 @@ export function MainPage({ profile, lang, setLang, onEditProfile, onHome }: Prop
           </div>
           <p className="text-left sm:text-center text-amber-brand text-sm">{tr.foot_bottom} ❤</p>
           <div className="text-white/80 sm:text-right">
-            <a href="mailto:contact@burabih.org" className="hover:text-amber-brand transition">
-              contact@burabih.org
+            <a href="mailto:contactburabih@gmail.com" className="hover:text-amber-brand transition">
+              contactburabih@gmail.com
             </a>
           </div>
         </div>
