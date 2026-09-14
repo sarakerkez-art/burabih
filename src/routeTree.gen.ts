@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as VizijaRouteImport } from './routes/vizija'
+import { Route as UnsubscribeRouteImport } from './routes/unsubscribe'
 import { Route as SkoleRouteImport } from './routes/skole'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as PartnerRouteImport } from './routes/partner'
@@ -25,6 +26,11 @@ import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/e
 const VizijaRoute = VizijaRouteImport.update({
   id: '/vizija',
   path: '/vizija',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UnsubscribeRoute = UnsubscribeRouteImport.update({
+  id: '/unsubscribe',
+  path: '/unsubscribe',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SkoleRoute = SkoleRouteImport.update({
@@ -91,6 +97,7 @@ export interface FileRoutesByFullPath {
   '/partner': typeof PartnerRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/skole': typeof SkoleRoute
+  '/unsubscribe': typeof UnsubscribeRoute
   '/vizija': typeof VizijaRoute
   '/email/unsubscribe': typeof EmailUnsubscribeRoute
   '/en/partner': typeof EnPartnerRoute
@@ -105,6 +112,7 @@ export interface FileRoutesByTo {
   '/partner': typeof PartnerRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/skole': typeof SkoleRoute
+  '/unsubscribe': typeof UnsubscribeRoute
   '/vizija': typeof VizijaRoute
   '/email/unsubscribe': typeof EmailUnsubscribeRoute
   '/en/partner': typeof EnPartnerRoute
@@ -120,6 +128,7 @@ export interface FileRoutesById {
   '/partner': typeof PartnerRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/skole': typeof SkoleRoute
+  '/unsubscribe': typeof UnsubscribeRoute
   '/vizija': typeof VizijaRoute
   '/email/unsubscribe': typeof EmailUnsubscribeRoute
   '/en/partner': typeof EnPartnerRoute
@@ -136,6 +145,7 @@ export interface FileRouteTypes {
     | '/partner'
     | '/sitemap.xml'
     | '/skole'
+    | '/unsubscribe'
     | '/vizija'
     | '/email/unsubscribe'
     | '/en/partner'
@@ -150,6 +160,7 @@ export interface FileRouteTypes {
     | '/partner'
     | '/sitemap.xml'
     | '/skole'
+    | '/unsubscribe'
     | '/vizija'
     | '/email/unsubscribe'
     | '/en/partner'
@@ -164,6 +175,7 @@ export interface FileRouteTypes {
     | '/partner'
     | '/sitemap.xml'
     | '/skole'
+    | '/unsubscribe'
     | '/vizija'
     | '/email/unsubscribe'
     | '/en/partner'
@@ -179,6 +191,7 @@ export interface RootRouteChildren {
   PartnerRoute: typeof PartnerRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SkoleRoute: typeof SkoleRoute
+  UnsubscribeRoute: typeof UnsubscribeRoute
   VizijaRoute: typeof VizijaRoute
   EmailUnsubscribeRoute: typeof EmailUnsubscribeRoute
   EnPartnerRoute: typeof EnPartnerRoute
@@ -196,6 +209,13 @@ declare module '@tanstack/react-router' {
       path: '/vizija'
       fullPath: '/vizija'
       preLoaderRoute: typeof VizijaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/unsubscribe': {
+      id: '/unsubscribe'
+      path: '/unsubscribe'
+      fullPath: '/unsubscribe'
+      preLoaderRoute: typeof UnsubscribeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/skole': {
@@ -283,6 +303,7 @@ const rootRouteChildren: RootRouteChildren = {
   PartnerRoute: PartnerRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SkoleRoute: SkoleRoute,
+  UnsubscribeRoute: UnsubscribeRoute,
   VizijaRoute: VizijaRoute,
   EmailUnsubscribeRoute: EmailUnsubscribeRoute,
   EnPartnerRoute: EnPartnerRoute,
